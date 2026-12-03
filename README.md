@@ -50,22 +50,19 @@ Il prompt prevede di non inventare dati: dove manca un'informazione c'è un segn
 |---|---|
 | `GTM_ID` | ID del contenitore GTM (es. `GTM-ABC1234`). Finché non è impostato GTM non viene caricato |
 | `WEBHOOK_URL` | URL del webhook n8n che riceve i lead e li inoltra al CRM |
-| `PRIVACY_URL`, `COOKIE_URL` | Indirizzi completi di Privacy Policy e Cookie Policy (si aprono in una nuova scheda) |
+| `PRIVACY_URL`, `COOKIE_URL` | **Già impostati**: usano la Privacy Policy e la Cookie Policy di ericambiente.it (Iubenda), che si aprono in una nuova scheda |
 | `CMP` | Solo promemoria del CMP scelto (Iubenda, Cookiebot, …) |
 | `CERTIFICATIONS` | Mettere `false` per nascondere ovunque una certificazione non confermata |
 | `ATTACH_MAX_FILES`, `ATTACH_MAX_FILE_MB`, `ATTACH_MAX_TOTAL_MB`, `ATTACH_IMAGE_MAX_PX`, `ATTACH_TIMEOUT_MS` | Limiti degli allegati facoltativi del modulo (oggi 5 file, 8 MB ciascuno, 10 MB in tutto). Sono già impostati: cambiarli solo se serve, tenendo conto del limite di n8n (TRACKING.md, sezione 5) |
 
-### In `index.html` e `grazie/index.html` (cerca e sostituisci)
+### In `index.html` e `grazie/index.html`
 
-| Segnaposto | Dove | Cosa inserire |
-|---|---|---|
-| `{{TEMPI_DI_RISPOSTA}}` | Sotto il modulo (template) e in `grazie/index.html` | Tempo di risposta reale, es. "entro un giorno lavorativo" |
-| `{{DOMINIO}}` | `og:url`, `og:image`, dati strutturati `Organization` | Dominio di pubblicazione, senza `https://` |
+Non ci sono più segnaposto di testo. Il dominio (`smaltimentorifiuti.ericambiente.it`) è già inserito in `og:url`, `og:image` e nei dati strutturati `Organization`. Il tempo di risposta è scritto in forma generica ("quanto prima"), come nella mail di conferma approvata dal cliente: se il cliente vuole impegnarsi su un tempo preciso (es. "entro un giorno lavorativo"), va cambiato sotto il modulo in `index.html` e in `grazie/index.html`.
 
-Per sostituirli in un colpo solo (esempio):
+Se la landing viene duplicata su un altro dominio, sostituire `smaltimentorifiuti.ericambiente.it` nelle tre righe `og:url`, `og:image` e `logo` di `index.html`:
 
 ```bash
-sed -i '' 's/{{DOMINIO}}/offerta.esempio.it/g' index.html
+sed -i '' 's/smaltimentorifiuti.ericambiente.it/offerta.esempio.it/g' index.html
 ```
 
 ## Da confermare con il cliente prima del lancio

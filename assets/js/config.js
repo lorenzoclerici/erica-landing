@@ -2,8 +2,7 @@
    CONFIGURAZIONE UNICA · Erica Srl · Landing "Smaltimento rifiuti industriali"
    Tutti gli ID e gli URL da sostituire prima della pubblicazione stanno qui.
    I valori nel formato {{NOME}} sono segnaposto: gli script li riconoscono e non li usano.
-   (I testi segnaposto dentro index.html, come {{TEMPI_DI_RISPOSTA}} e {{DOMINIO}}, vanno
-   invece sostituiti nell'HTML: vedi README.md.)
+   (Nell'HTML non restano segnaposto di testo: vedi README.md.)
    ========================================================================== */
 window.ERICA_CONFIG = {
 
@@ -30,8 +29,8 @@ window.ERICA_CONFIG = {
   PAGE_AREA: 'smaltimento-rifiuti-industriali',  // inviata al CRM: utile quando si duplica la pagina
 
   /* --- Informative ------------------------------------------------------ */
-  PRIVACY_URL: '{{PRIVACY_URL}}',       // URL completo della Privacy Policy
-  COOKIE_URL: '{{COOKIE_URL}}',         // URL completo della Cookie Policy
+  PRIVACY_URL: 'https://ericambiente.it/privacy-policy/',   // Privacy Policy del sito ericambiente.it (Iubenda)
+  COOKIE_URL: 'https://ericambiente.it/cookie-policy/',     // Cookie Policy del sito ericambiente.it (Iubenda)
 
   /* --- Consenso cookie (Consent Mode v2) -------------------------------- */
   CMP: '{{CMP}}',                       // solo promemoria: 'Iubenda', 'Cookiebot'… (vedi README)
